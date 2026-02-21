@@ -1,7 +1,7 @@
-# Mehta Food Hub - Landing Page PRD
+# Mehta Food Hub - Full-Stack Food Ordering System PRD
 
 ## Original Problem Statement
-Create a modern, premium, fully responsive landing page for a restaurant named Mehta Food Hub in Shimla. Frontend-only application using React, Tailwind CSS, and Framer Motion.
+Extended the Mehta Food Hub landing page into a complete full-stack food ordering system with menu, cart, checkout, backend API, and MongoDB database for permanent order storage.
 
 ## Restaurant Details
 - **Name:** Mehta Food Hub
@@ -13,62 +13,108 @@ Create a modern, premium, fully responsive landing page for a restaurant named M
 - **Free Delivery:** Available
 
 ## User Personas
-1. **Students** - H.P. University students looking for affordable, quick food delivery
-2. **Families** - Local families ordering dinner/lunch
-3. **Tourists** - Visitors to Shimla exploring local cuisine
+1. **Customers** - Students, families, tourists ordering food
+2. **Admin** - Restaurant staff managing orders and menu
 
-## Core Requirements (Static)
-- [x] Hero section with parallax effect, restaurant name, tagline, CTA buttons
-- [x] About section with restaurant description and info cards
-- [x] Categories section with 10 food category cards (grid layout)
-- [x] Popular Dishes section with 8 dish cards (prices, veg/non-veg badges)
-- [x] Why Choose Us section with 4 feature icons
-- [x] Contact section with address, phone, timings, Google Map
-- [x] Footer with navigation links and social media
-- [x] Sticky mobile CTA button
-- [x] Collapsible mobile navbar
-- [x] Framer Motion animations throughout
-- [x] Responsive design (mobile-first)
+## Core Requirements
 
-## What's Been Implemented (Feb 21, 2026)
-### Phase 1: Complete Landing Page MVP
-- Created all 8 main components (Navbar, Hero, About, Categories, PopularDishes, WhyChooseUs, Contact, Footer)
-- Added MobileCTA component for sticky order button on mobile
-- Implemented warm yellow/brown color palette from design guidelines
-- Added Framer Motion animations (parallax, scroll-triggered, hover effects)
-- Integrated real menu data extracted from uploaded images
-- Google Maps embed for location
-- Toast notifications on Order Now click
+### Phase 1 - Landing Page (DONE)
+- [x] Hero section with parallax, CTAs
+- [x] About, Categories, Popular Dishes sections
+- [x] Why Choose Us, Contact, Footer
+- [x] Responsive design with mobile CTA
 
-### Tech Stack
-- React (Create React App)
-- Tailwind CSS
-- Framer Motion
-- Lucide React Icons
-- Sonner for toasts
+### Phase 2 - Full-Stack Ordering (DONE - Feb 21, 2026)
+- [x] Menu Page with category filters (42 items)
+- [x] Cart System with Zustand state management
+- [x] Cart drawer with quantity controls
+- [x] Minimum order ₹500 enforcement
+- [x] Checkout page with form validation
+- [x] Order creation stored in MongoDB
+- [x] Order success page with order ID
+- [x] Admin login with JWT authentication
+- [x] Admin dashboard with orders management
+- [x] Order status updates (Pending → Delivered)
+- [x] Menu management (Add/Edit/Delete items)
+
+## Tech Stack
+- **Frontend:** React, Tailwind CSS, Framer Motion, Zustand, Axios
+- **Backend:** FastAPI (Python), JWT Auth, bcrypt
+- **Database:** MongoDB
+- **State:** Zustand with persist (cart, auth)
+
+## Database Models
+
+### Menu Items
+```json
+{
+  "id": "uuid",
+  "name": "Butter Chicken",
+  "description": "Creamy curry",
+  "price": 260,
+  "category": "Indian",
+  "isVeg": false,
+  "imageUrl": "https://...",
+  "available": true,
+  "createdAt": "ISO date"
+}
+```
+
+### Orders
+```json
+{
+  "orderId": "MFH20260221XXXXXX",
+  "customerName": "John",
+  "phone": "9876543210",
+  "address": "...",
+  "items": [{ "itemId", "name", "price", "quantity" }],
+  "totalAmount": 680,
+  "paymentMethod": "cash",
+  "status": "Pending",
+  "createdAt": "ISO date"
+}
+```
+
+## API Endpoints
+- GET /api/menu - List menu items (with category filter)
+- POST /api/menu - Add menu item (admin)
+- PUT /api/menu/:id - Update menu item (admin)
+- DELETE /api/menu/:id - Delete menu item (admin)
+- POST /api/orders - Create order
+- GET /api/orders - List orders (admin)
+- PUT /api/orders/:id - Update order status (admin)
+- POST /api/auth/login - Admin login
+
+## Admin Credentials
+- Email: admin@mehtafoodhub.com
+- Password: admin123
+
+## Pages/Routes
+- / - Landing page
+- /menu - Menu with categories
+- /checkout - Order form
+- /order-success/:orderId - Confirmation
+- /admin - Admin login
+- /admin/dashboard - Orders & menu management
 
 ## Prioritized Backlog
 
-### P0 (Critical) - DONE
-- All sections implemented and working
-
 ### P1 (High Priority)
-- [ ] Add actual menu page with full item list
-- [ ] WhatsApp integration for orders
-- [ ] Gallery section with restaurant photos
+- [ ] WhatsApp order integration
+- [ ] Payment gateway (Razorpay/Stripe)
+- [ ] Order tracking with real-time updates
 
 ### P2 (Medium Priority)
-- [ ] Online ordering system with cart
-- [ ] Customer reviews section
-- [ ] SEO optimization
+- [ ] Customer accounts & order history
+- [ ] Promo codes / discounts
+- [ ] Delivery time estimates
 
 ### P3 (Nice to Have)
-- [ ] Multi-language support (Hindi)
-- [ ] Special offers/promotions section
-- [ ] Blog section for food stories
+- [ ] Push notifications
+- [ ] Reviews & ratings
+- [ ] Multi-language support
 
 ## Next Tasks
-1. Consider adding WhatsApp order integration (click to WhatsApp with pre-filled order)
-2. Add a full menu page with all items and categories
-3. Implement a simple contact form
-4. Add customer testimonials section
+1. Integrate WhatsApp for order notifications
+2. Add Razorpay payment gateway
+3. Implement real-time order tracking
