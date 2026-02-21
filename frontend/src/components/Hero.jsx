@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { Phone, Truck, Clock } from "lucide-react";
 import { restaurantInfo } from "../data/menuData";
 import { Button } from "./ui/button";
@@ -91,19 +92,17 @@ const Hero = () => {
             transition={{ delay: 0.7 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <motion.a
-              href="#categories"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button
-                size="lg"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-6 text-lg font-semibold shadow-lg"
-                data-testid="explore-menu-btn"
-              >
-                Explore Menu
-              </Button>
-            </motion.a>
+            <Link to="/menu">
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button
+                  size="lg"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 py-6 text-lg font-semibold shadow-lg"
+                  data-testid="explore-menu-btn"
+                >
+                  Explore Menu
+                </Button>
+              </motion.div>
+            </Link>
             <motion.a
               href={`tel:${restaurantInfo.phone.replace(/\s/g, "")}`}
               whileHover={{ scale: 1.05 }}
