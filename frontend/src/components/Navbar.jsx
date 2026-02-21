@@ -175,16 +175,28 @@ const Navbar = () => {
             >
               <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
                 {isHomePage && navLinks.map((link) => (
-                  <motion.a
-                    key={link.name}
-                    href={link.href}
-                    className="text-foreground/80 hover:text-primary font-medium py-2"
-                    onClick={() => setIsOpen(false)}
-                    whileHover={{ x: 10 }}
-                    data-testid={`mobile-nav-${link.name.toLowerCase()}`}
-                  >
-                    {link.name}
-                  </motion.a>
+                  link.isRoute ? (
+                    <Link key={link.name} to={link.href} onClick={() => setIsOpen(false)}>
+                      <motion.span
+                        className="text-foreground/80 hover:text-primary font-medium py-2 block"
+                        whileHover={{ x: 10 }}
+                        data-testid={`mobile-nav-${link.name.toLowerCase()}`}
+                      >
+                        {link.name}
+                      </motion.span>
+                    </Link>
+                  ) : (
+                    <motion.a
+                      key={link.name}
+                      href={link.href}
+                      className="text-foreground/80 hover:text-primary font-medium py-2"
+                      onClick={() => setIsOpen(false)}
+                      whileHover={{ x: 10 }}
+                      data-testid={`mobile-nav-${link.name.toLowerCase()}`}
+                    >
+                      {link.name}
+                    </motion.a>
+                  )
                 ))}
                 <Link to="/menu" onClick={() => setIsOpen(false)}>
                   <Button
