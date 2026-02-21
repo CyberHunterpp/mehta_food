@@ -1,0 +1,178 @@
+{
+  "identity": {
+    "name": "Mehta Food Hub",
+    "tagline": "Food for Life",
+    "location": "Mehta Niwas, Near H.P. University, Summer Hill, Shimla",
+    "contact": {
+      "phone": "98161 36039",
+      "timings": "9:00 AM – 10:30 PM",
+      "min_order": "₹500",
+      "offer": "Free Delivery"
+    },
+    "theme": "Warm, Earthy, Premium, Inviting",
+    "target_audience": "Students, Families, Locals in Shimla"
+  },
+  "design_system": {
+    "colors": {
+      "primary": "#D97706",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#78350F",
+      "secondary_foreground": "#FFFFFF",
+      "accent": "#F59E0B",
+      "accent_foreground": "#FFFFFF",
+      "background": "#FFFBEB",
+      "foreground": "#451A03",
+      "card": "#FFFFFF",
+      "card_foreground": "#451A03",
+      "border": "#FDE68A",
+      "input": "#FEF3C7",
+      "ring": "#D97706",
+      "muted": "#FEF3C7",
+      "muted_foreground": "#92400E"
+    },
+    "typography": {
+      "font_family_heading": "Playfair Display, serif",
+      "font_family_body": "Lato, sans-serif",
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body": "text-base md:text-lg leading-relaxed",
+        "small": "text-sm font-medium tracking-wide uppercase"
+      }
+    },
+    "spacing": {
+      "container": "container mx-auto px-4 md:px-6 lg:px-8",
+      "section_padding": "py-16 md:py-24",
+      "element_spacing": "gap-6 md:gap-8"
+    },
+    "border_radius": {
+      "default": "rounded-lg",
+      "card": "rounded-xl",
+      "button": "rounded-full"
+    },
+    "shadows": {
+      "card": "shadow-lg hover:shadow-xl transition-shadow duration-300",
+      "button": "shadow-md hover:shadow-lg transition-shadow duration-300"
+    }
+  },
+  "layout_strategy": {
+    "hero": {
+      "type": "Parallax",
+      "description": "Full-height hero with a darkened food background image. Centered text content with a glassmorphism overlay or solid text with shadow.",
+      "elements": [
+        "Restaurant Name (H1)",
+        "Tagline (H2/Subtitle)",
+        "Primary CTA (Explore Menu)",
+        "Free Delivery Badge (Floating/Pill)"
+      ]
+    },
+    "bento_grid": {
+      "description": "Asymmetric grid for categories. Mix of square and tall cards.",
+      "responsive": "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+    },
+    "popular_dishes": {
+      "type": "Carousel or Grid",
+      "card_style": "Image top, content bottom. 'Order Now' button prominent."
+    },
+    "features": {
+      "type": "Icon Grid",
+      "description": "Clean icons with short text descriptors (Fresh, Fast, Tasty)."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-white hover:bg-primary/90 rounded-full px-8 py-4 text-lg font-semibold shadow-lg transition-all hover:scale-105",
+      "secondary": "bg-transparent border-2 border-primary text-primary hover:bg-primary/10 rounded-full px-8 py-4 text-lg font-semibold transition-all"
+    },
+    "cards": {
+      "category": "group relative overflow-hidden rounded-xl aspect-square or aspect-[4/5] cursor-pointer",
+      "dish": "bg-card text-card-foreground rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-border/50"
+    },
+    "navbar": {
+      "style": "Sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50",
+      "links": "text-foreground/80 hover:text-primary transition-colors font-medium"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.pexels.com/photos/5775684/pexels-photo-5775684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "categories": {
+        "indian": "https://images.pexels.com/photos/5775684/pexels-photo-5775684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "south_indian": "https://images.pexels.com/photos/12392915/pexels-photo-12392915.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "chinese": "https://images.pexels.com/photos/34170982/pexels-photo-34170982.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "italian": "https://images.pexels.com/photos/11161427/pexels-photo-11161427.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "fast_food": "https://images.pexels.com/photos/20117309/pexels-photo-20117309.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "pizza": "https://images.pexels.com/photos/29609013/pexels-photo-29609013.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "momos": "https://images.pexels.com/photos/28445593/pexels-photo-28445593.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "breakfast": "https://images.pexels.com/photos/28885201/pexels-photo-28885201.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "beverages": "https://images.pexels.com/photos/18142611/pexels-photo-18142611.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "pasta": "https://images.pexels.com/photos/11161427/pexels-photo-11161427.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      "popular_dishes": [
+        {
+          "name": "Butter Chicken",
+          "price": "₹350",
+          "image": "https://images.pexels.com/photos/9609844/pexels-photo-9609844.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "tag": "Bestseller",
+          "type": "Non-Veg"
+        },
+        {
+          "name": "Paneer Tikka",
+          "price": "₹280",
+          "image": "https://images.pexels.com/photos/3928854/pexels-photo-3928854.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "tag": "Spicy",
+          "type": "Veg"
+        },
+        {
+          "name": "Masala Dosa",
+          "price": "₹150",
+          "image": "https://images.pexels.com/photos/32229637/pexels-photo-32229637.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "tag": "Classic",
+          "type": "Veg"
+        },
+        {
+          "name": "Veg Supreme Pizza",
+          "price": "₹320",
+          "image": "https://images.pexels.com/photos/35068608/pexels-photo-35068608.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "tag": "Cheesy",
+          "type": "Veg"
+        },
+        {
+          "name": "Hakka Noodles",
+          "price": "₹180",
+          "image": "https://images.pexels.com/photos/34170982/pexels-photo-34170982.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "tag": "Popular",
+          "type": "Veg"
+        },
+        {
+          "name": "Cold Coffee",
+          "price": "₹120",
+          "image": "https://images.pexels.com/photos/32536549/pexels-photo-32536549.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "tag": "Refreshing",
+          "type": "Veg"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Install 'framer-motion' for animations.",
+    "Use Google Fonts: Playfair Display for headings, Lato for body.",
+    "Update 'tailwind.config.js' to include the custom colors in 'extend.colors'.",
+    "Ensure the 'Hero' section has a parallax effect using Framer Motion (useScroll, useTransform).",
+    "Create a 'Section' component to handle standard padding and container widths.",
+    "The 'Contact' section must include the Google Map iframe placeholder and address details.",
+    "Ensure mobile responsiveness: Hamburger menu for navbar, stacked grid for categories.",
+    "Add 'data-testid' to all interactive elements (buttons, links, inputs).",
+    "Do NOT create a backend. All data should be hardcoded in a 'data.ts' file."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for dark colors.",
+    "Use glass-morphism with backdrop-blur-md for the sticky navbar.",
+    "Add micro-interactions: Buttons should scale slightly on hover.",
+    "Use generous spacing (py-20 for sections).",
+    "Ensure text contrast ratios meet accessibility standards.",
+    "Use 'sonner' for toast notifications (e.g., 'Order placed!')."
+  ]
+}
