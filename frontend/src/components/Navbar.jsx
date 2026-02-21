@@ -63,17 +63,31 @@ const Navbar = () => {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-6">
               {isHomePage && navLinks.map((link) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  className={`font-medium transition-colors hover:text-primary ${
-                    showScrolledStyle ? "text-foreground/80" : "text-white/90"
-                  }`}
-                  whileHover={{ scale: 1.1 }}
-                  data-testid={`nav-link-${link.name.toLowerCase()}`}
-                >
-                  {link.name}
-                </motion.a>
+                link.isRoute ? (
+                  <Link key={link.name} to={link.href}>
+                    <motion.span
+                      className={`font-medium transition-colors hover:text-primary cursor-pointer ${
+                        showScrolledStyle ? "text-foreground/80" : "text-white/90"
+                      }`}
+                      whileHover={{ scale: 1.1 }}
+                      data-testid={`nav-link-${link.name.toLowerCase()}`}
+                    >
+                      {link.name}
+                    </motion.span>
+                  </Link>
+                ) : (
+                  <motion.a
+                    key={link.name}
+                    href={link.href}
+                    className={`font-medium transition-colors hover:text-primary ${
+                      showScrolledStyle ? "text-foreground/80" : "text-white/90"
+                    }`}
+                    whileHover={{ scale: 1.1 }}
+                    data-testid={`nav-link-${link.name.toLowerCase()}`}
+                  >
+                    {link.name}
+                  </motion.a>
+                )
               ))}
               
               {/* Order Food / Menu Button */}
