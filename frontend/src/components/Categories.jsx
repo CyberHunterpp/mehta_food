@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { categories } from "../data/menuData";
 
 const Categories = () => {
@@ -70,35 +71,36 @@ const Categories = () => {
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"
         >
           {categories.map((category) => (
-            <motion.div
-              key={category.id}
-              variants={itemVariants}
-              whileHover={{ scale: 1.05, y: -5 }}
-              className="group relative aspect-square overflow-hidden rounded-xl cursor-pointer shadow-md"
-              data-testid={`category-${category.name.toLowerCase().replace(/\s/g, "-")}`}
-            >
-              {/* Background Image */}
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                style={{ backgroundImage: `url('${category.image}')` }}
-              />
+            <Link to={`/menu?category=${encodeURIComponent(category.name)}`} key={category.id}>
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="group relative aspect-square overflow-hidden rounded-xl cursor-pointer shadow-md"
+                data-testid={`category-${category.name.toLowerCase().replace(/\s/g, "-")}`}
+              >
+                {/* Background Image */}
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundImage: `url('${category.image}')` }}
+                />
 
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-opacity duration-300 group-hover:from-black/90" />
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-opacity duration-300 group-hover:from-black/90" />
 
-              {/* Content */}
-              <div className="absolute inset-0 flex flex-col justify-end p-4">
-                <h3 className="text-white font-semibold text-lg md:text-xl font-['Playfair_Display'] mb-1">
-                  {category.name}
-                </h3>
-                <p className="text-white/70 text-xs md:text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {category.description}
-                </p>
-              </div>
+                {/* Content */}
+                <div className="absolute inset-0 flex flex-col justify-end p-4">
+                  <h3 className="text-white font-semibold text-lg md:text-xl font-['Playfair_Display'] mb-1">
+                    {category.name}
+                  </h3>
+                  <p className="text-white/70 text-xs md:text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {category.description}
+                  </p>
+                </div>
 
-              {/* Hover Border Effect */}
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary/50 rounded-xl transition-all duration-300" />
-            </motion.div>
+                {/* Hover Border Effect */}
+                <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary/50 rounded-xl transition-all duration-300" />
+              </motion.div>
+            </Link>
           ))}
         </motion.div>
       </div>
