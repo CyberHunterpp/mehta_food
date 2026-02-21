@@ -183,7 +183,7 @@ export const features = [
 export const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Menu", href: "#categories" },
+  { name: "Menu", href: "/menu", isRoute: true },
   { name: "Popular", href: "#popular" },
   { name: "Contact", href: "#contact" },
 ];
